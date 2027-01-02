@@ -187,8 +187,7 @@ Core Equivalence Rules:
 4. Type Normalization: Normalize numeric types (1.0 == 1), booleans (True/yes/1), and date formats before comparison.
 5. Superset Validity: If one output contains extra descriptive columns (labels) and the other is value-only, they are equivalent if the value projection matches exactly.
 6. Numeric Tolerance: Numerically equivalent representations are equivalent (e.g., 1.0 == 1, $19.99 == $20.00 within rounding). Apply the same tolerance to values that are semantically identical but represented differently.
-7. De-duplication: If one output contains duplicates and the other is unique, compare the sets of unique values.
-
+7. De-duplication: When ordering is not required and one output contains duplicates while the other is unique, compare the sets of unique values.
 Respond with exactly one word: "Correct" if equivalent, "Incorrect" otherwise.
                 """},
                 {"role": "user", "content": f"Ground Truth Query: {ground_truth_query}\nOutput 1: {truncated_output}\nOutput 2: {truncated_expected}"}
